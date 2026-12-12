@@ -12,6 +12,6 @@ if [ $RET -gt 1 ]; then
     STATUS="CRITICAL"
 fi
 
-PERF=$(echo $O | sed '/|/!d; s/.*|//g; s/ /|/g')
+PERF=$(echo $O | sed '/|/!d; s/.*| *//g; s/ /|/g')
 [ -n "$PERF" ] && PERF="|$PERF"
 echo "$RET check_tcp exitcode=${RET}${PERF} $STATUS - "${O/|*/}
