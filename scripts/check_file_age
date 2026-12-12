@@ -52,5 +52,9 @@ fi
 if [ $RET -gt 1 ]; then
     STATUS="CRITICAL"
 fi
+
+PERF=$(echo $O | sed '/|/!d; s/.*|//g; s/ /|/g')
+[ -n "$PERF" ] && PERF="|$PERF"
+
 CHECKFILENAME=$(basename "$FILE")
-echo "$RET FILE_AGE-${CHECKFILENAME// /_} exitcode=$RET $STATUS - "${O/|*/}
+echo "$RET FILE_AGE-${CHECKFILENAME// /_} exitcode=${RET}${PERF} $STATUS - "${O/|*/}
